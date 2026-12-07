@@ -1,7 +1,7 @@
 import frappe
 from frappe.utils import add_days, add_months, cint, flt, get_first_day, getdate, today
 
-from reckon_loyalty.services.utils import get_settings, require_role, tier_rules
+from reckon_loyalty.services.utils import get_settings, require_role, scoped_company, tier_rules
 
 
 @frappe.whitelist()
@@ -9,7 +9,7 @@ def get_data(from_date=None, to_date=None, store=None):
     """One call that feeds the whole management dashboard."""
     require_role(("Loyalty Manager", "Loyalty User", "System Manager"))
     settings = get_settings()
-    company, program = settings.company, settings.loyalty_program
+    company, program = scoped_company(), settings.loyalty_program
     to_date = getdate(to_date or today())
     from_date = getdate(from_date or add_days(to_date, -89))
     has_store = frappe.get_meta("Sales Invoice").has_field("loyalty_store")
@@ -31,6 +31,7 @@ def get_data(from_date=None, to_date=None, store=None):
                 sum(case when m.enrollment_date between %(from)s and %(to)s then 1 else 0 end) as new_members,
                 sum(case when m.total_orders > 1 then 1 else 0 end) as repeat_buyers,
                 sum(case when m.total_orders > 0 then 1 else 0 end) as buyers,
+                sum(case when m.rfm_segment in ('At Risk', 'Lapsed') then 1 else 0 end) as lapsed_members,
                 coalesce(sum(m.points_balance), 0) as outstanding_points,
                 coalesce(sum(m.points_expiring_30d), 0) as expiring_points
             from `tabLoyalty Member` m where m.company = %(company)s {member_store_rule}"""
@@ -49,8 +50,20 @@ def get_data(from_date=None, to_date=None, store=None):
     )
     conversion = flt(frappe.db.get_value("Loyalty Program", program, "conversion_factor")) if program else 0
 
+    response = one(
+        """select coalesce(sum(targeted), 0) as targeted, coalesce(sum(attributed_orders), 0) as orders,
+                coalesce(sum(attributed_revenue), 0) as revenue
+            from `tabLoyalty Campaign`
+            where company = %(company)s and status = 'Sent' and date(sent_on) between %(from)s and %(to)s"""
+    )
+
     kpis = {
         "members": cint(members.total),
+        "lapsed_members": cint(members.lapsed_members),
+        "lapsed_rate": _pct(members.lapsed_members, members.total),
+        "campaign_targeted": cint(response.targeted),
+        "campaign_response_rate": _pct(response.orders, response.targeted),
+        "campaign_revenue": flt(response.revenue),
         "new_members": cint(members.new_members),
         "active_members": cint(sales.active_members),
         "active_rate": _pct(sales.active_members, members.total),
@@ -149,7 +162,7 @@ def get_data(from_date=None, to_date=None, store=None):
     )
     campaigns = frappe.get_all(
         "Loyalty Campaign",
-        filters={"company": company} if company else {},
+        filters={"company": company},
         fields=["name", "segment", "channel", "status", "targeted", "sms_sent", "email_sent", "failed",
                 "attributed_orders", "attributed_revenue", "sent_on"],
         order_by="modified desc",

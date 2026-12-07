@@ -149,6 +149,16 @@
   },
   {
    "hidden": 0,
+   "is_query_report": 1,
+   "label": "Loyalty Sales Report",
+   "link_count": 0,
+   "link_to": "Loyalty Sales Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
    "is_query_report": 0,
    "label": "POS Integration",
    "link_count": 0,

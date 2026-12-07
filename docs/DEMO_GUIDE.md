@@ -95,6 +95,24 @@ SMS Settings and real, consented contacts are loaded.
    for results: reach, orders and revenue inside the offer window.
 9. **Programme rules**, 1 min. ERPNext Loyalty Program "Sailor Club" and Loyalty Settings.
 
+## Insights, messaging and reports
+
+- **Customer 360.** Open a Loyalty Member and go to the Customer 360 tab: contact and consent,
+  interest by category (High, Normal or Low against the whole member base), suggested
+  discounts for low-interest categories, purchase history and every SMS or email sent.
+  "SMS this offer" and "Email this offer" send the suggested text to that one member.
+- **Dry run.** Loyalty Settings has Demo Mode (on by default), plus Enable SMS and Enable
+  Email switches. Messages are only delivered when Demo Mode is off, the channel is enabled,
+  and the site is not running tests. Setting `loyalty_force_dry_run: 1` in site_config.json
+  forces a dry run whatever the settings say. Dry runs are logged in Loyalty Message Log as Simulated.
+  Consent (SMS or email opt-in) is always checked.
+- **Reports.** Report "Loyalty Sales Report": choose a period (last 1 month, last 1 year,
+  custom...), group by Store, Category, Campaign or Month, and filter by store, category or campaign.
+- **Dashboard.** KPIs now include lapsed or at-risk members, repeat rate, campaign response and a
+  category interest table with suggested promotions.
+- **Tenant isolation.** Every profile, report and dashboard query filters by the programme
+  company, and a user whose Company user permissions exclude it is refused.
+
 ## What is demo-grade and what a project would add
 
 - **POS connector.** The API is real; the connector inside Sailor's POS has to be built with

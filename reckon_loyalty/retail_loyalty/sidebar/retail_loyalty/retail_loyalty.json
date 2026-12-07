@@ -205,6 +205,18 @@
    "show_arrow": 0
   },
   {
+   "type": "Link",
+   "label": "Sales Report",
+   "link_type": "Report",
+   "link_to": "Loyalty Sales Report",
+   "icon": "table",
+   "hidden": 0,
+   "child": 1,
+   "indent": 0,
+   "collapsible": 1,
+   "show_arrow": 0
+  },
+  {
    "type": "Section Break",
    "label": "POS & Setup",
    "icon": "settings",

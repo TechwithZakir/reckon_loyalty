@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install ruff
+      - run: ruff check .
+      - run: python -m unittest discover -s tests -t . -v
+      - name: Validate JSON
+        run: python -c "import json,pathlib,sys; [json.loads(p.read_text(encoding='utf-8')) for p in pathlib.Path('.').rglob('*.json') if '.git' not in p.parts]"
+      - name: Check JavaScript syntax
+        run: find reckon_loyalty -name '*.js' -print0 | xargs -0 -n1 node --check

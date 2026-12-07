@@ -27,6 +27,7 @@ frappe.pages["loyalty-dashboard"].on_page_load = function (wrapper) {
 	page.add_inner_button(__("POS Simulator"), () => frappe.set_route("loyalty-pos-simulator"));
 	page.add_inner_button(__("Members"), () => frappe.set_route("List", "Loyalty Member"));
 	page.add_inner_button(__("Campaigns"), () => frappe.set_route("List", "Loyalty Campaign"));
+	page.add_inner_button(__("Sales Report"), () => frappe.set_route("query-report", "Loyalty Sales Report"));
 
 	let timer = null;
 	function load() {
@@ -62,6 +63,9 @@ frappe.pages["loyalty-dashboard"].on_page_load = function (wrapper) {
 			<div class="rl-kpis">
 				${kpi(__("Members"), num(k.members), __("{0} joined in period", [num(k.new_members)]))}
 				${kpi(__("Active members"), num(k.active_members), __("{0}% of members bought in period", [k.active_rate]))}
+				${kpi(__("Lapsed or at risk"), num(k.lapsed_members), __("{0}% of members", [k.lapsed_rate]))}
+				${kpi(__("Repeat rate"), `${k.repeat_rate}%`, __("buyers with more than one order"))}
+				${kpi(__("Campaign response"), `${k.campaign_response_rate}%`, __("{0} orders per targeted member, {1} sales", [num(k.campaign_targeted), money(k.campaign_revenue)]))}
 				${kpi(__("Member sales"), money(k.revenue), __("{0} orders", [num(k.orders)]))}
 				${kpi(__("Average basket"), money(k.avg_basket), __("{0}% of buyers came back", [k.repeat_rate]))}
 				${kpi(__("Points issued"), num(k.points_issued), __("{0} redeemed ({1}%)", [num(k.points_redeemed), k.redemption_rate]))}
@@ -87,6 +91,7 @@ frappe.pages["loyalty-dashboard"].on_page_load = function (wrapper) {
 					<table class="table rl-table"><thead><tr><th>${__("Segment")}</th><th class="text-right">${__("Members")}</th><th class="text-right">${__("Lifetime spend")}</th></tr></thead><tbody>
 					${d.segments.map((s) => `<tr><td><a href="/app/loyalty-segment/${encodeURIComponent(s.name)}">${esc(s.name)}</a></td><td class="text-right">${num(s.member_count)}</td><td class="text-right">${money(s.total_spend)}</td></tr>`).join("") || empty(3)}
 					</tbody></table></div>
+				<div class="rl-panel rl-wide"><h5>${__("Category interest")}</h5><div class="rl-sub">${__("Where members spend, and where a promotion could lift low-interest categories (last year)")}</div><div id="rl-interest">${__("Loading")}</div></div>
 				<div class="rl-panel rl-wide"><h5>${__("Campaigns")}</h5><div class="rl-sub">${__("Reach and sales by targeted members inside the offer window")}</div>
 					<table class="table rl-table"><thead><tr><th>${__("Campaign")}</th><th>${__("Segment")}</th><th>${__("Channel")}</th><th>${__("Status")}</th><th class="text-right">${__("Targeted")}</th><th class="text-right">${__("SMS")}</th><th class="text-right">${__("Email")}</th><th class="text-right">${__("Orders")}</th><th class="text-right">${__("Revenue")}</th></tr></thead><tbody>
 					${d.campaigns.map((c) => `<tr><td><a href="/app/loyalty-campaign/${encodeURIComponent(c.name)}">${esc(c.name)}</a></td><td>${esc(c.segment || "")}</td><td>${esc(c.channel)}</td><td>${esc(c.status)}</td><td class="text-right">${num(c.targeted)}</td><td class="text-right">${num(c.sms_sent)}</td><td class="text-right">${num(c.email_sent)}</td><td class="text-right">${num(c.attributed_orders)}</td><td class="text-right">${money(c.attributed_revenue)}</td></tr>`).join("") || empty(9)}
@@ -96,6 +101,19 @@ frappe.pages["loyalty-dashboard"].on_page_load = function (wrapper) {
 		$body.append(
 			`<footer class="text-muted small text-center mt-4">${__("Developed by Reckon Technologies Ltd.")}</footer>`
 		);
+
+		frappe.call("reckon_loyalty.services.profile.get_interest_overview").then((r) => {
+			const o = r.message || { categories: [], suggestions: [] };
+			const rows = o.categories
+				.map((c) => `<tr><td>${esc(c.category)}</td><td class="text-right">${money(c.revenue)}</td><td class="text-right">${c.penetration}%</td><td class="text-right">${c.trend}%</td><td><span class="indicator-pill ${c.level === "High" ? "green" : c.level === "Low" ? "red" : "gray"}">${__(c.level)}</span></td></tr>`)
+				.join("");
+			const tips = o.suggestions
+				.map((s) => `<li><b>${esc(s.category)}</b>: ${__("offer {0}% off", [s.discount_percent])}. <span class="text-muted">${esc(s.reason)}</span></li>`)
+				.join("");
+			$body.find("#rl-interest").html(`
+				<table class="table rl-table"><thead><tr><th>${__("Category")}</th><th class="text-right">${__("Sales")}</th><th class="text-right">${__("Members buying")}</th><th class="text-right">${__("Trend")}</th><th>${__("Interest")}</th></tr></thead><tbody>${rows || empty(5)}</tbody></table>
+				${tips ? `<h6 class="mt-3">${__("Suggested promotions")}</h6><ul>${tips}</ul>` : ""}`);
+		});
 
 		const months = d.trend.map((t) => moment(t.month + "-01").format("MMM YY"));
 		chart("#rl-chart-sales", {

@@ -16,3 +16,14 @@ bench --site <site> execute reckon_loyalty.demo.seed.run   # optional Sailor dem
 ```
 
 Requires Frappe and ERPNext 15 or 16. Frappe CRM is optional.
+
+## Development checks
+
+```bash
+pip install ruff
+ruff check .
+python -m unittest discover -s tests -t .
+```
+
+Tests under `tests/` need no Frappe site. SMS and email are never sent while tests run or while
+Loyalty Settings has Demo Mode on; see the demo guide for the dry-run rules.

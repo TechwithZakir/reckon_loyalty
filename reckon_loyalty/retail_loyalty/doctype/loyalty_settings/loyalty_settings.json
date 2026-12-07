@@ -21,6 +21,12 @@
   "welcome_bonus_points",
   "cb_bonus",
   "birthday_bonus_points",
+  "sb_comm",
+  "sms_enabled",
+  "email_enabled",
+  "cb_comm",
+  "promo_discount_percent",
+  "interest_lookback_days",
   "sb_pos",
   "default_mode_of_payment",
   "update_stock",
@@ -127,6 +133,42 @@
    "label": "Birthday Bonus Points"
   },
   {
+   "fieldname": "sb_comm",
+   "fieldtype": "Section Break",
+   "label": "Messaging and Promotions"
+  },
+  {
+   "fieldname": "sms_enabled",
+   "fieldtype": "Check",
+   "label": "Enable SMS",
+   "default": "1",
+   "description": "Untick to stop all SMS, even outside Demo Mode."
+  },
+  {
+   "fieldname": "email_enabled",
+   "fieldtype": "Check",
+   "label": "Enable Email",
+   "default": "1",
+   "description": "Untick to stop all email, even outside Demo Mode."
+  },
+  {
+   "fieldname": "cb_comm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "promo_discount_percent",
+   "fieldtype": "Percent",
+   "label": "Suggested Discount %",
+   "default": "10",
+   "description": "Base discount offered on categories a member shows low interest in."
+  },
+  {
+   "fieldname": "interest_lookback_days",
+   "fieldtype": "Int",
+   "label": "Interest Look-back (days)",
+   "default": "365"
+  },
+  {
    "fieldname": "sb_pos",
    "fieldtype": "Section Break",
    "label": "POS Integration"
@@ -187,7 +229,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-12 10:00:00.000000",
+ "modified": "2026-12-07 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Retail Loyalty",
  "name": "Loyalty Settings",

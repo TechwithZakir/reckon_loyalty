@@ -44,7 +44,9 @@
   "last_purchase_date",
   "days_since_last_purchase",
   "tab_history",
-  "history_html"
+  "history_html",
+  "tab_profile360",
+  "profile360_html"
  ],
  "fields": [
   {
@@ -299,10 +301,19 @@
    "fieldname": "history_html",
    "fieldtype": "HTML",
    "label": "Purchase History"
+  },
+  {
+   "fieldname": "tab_profile360",
+   "fieldtype": "Tab Break",
+   "label": "Customer 360"
+  },
+  {
+   "fieldname": "profile360_html",
+   "fieldtype": "HTML"
   }
  ],
  "links": [],
- "modified": "2026-11-12 10:00:00.000000",
+ "modified": "2026-12-07 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Retail Loyalty",
  "name": "Loyalty Member",

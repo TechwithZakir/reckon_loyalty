@@ -9,7 +9,7 @@ import calendar
 import frappe
 from frappe.utils import add_days, cint, flt, getdate, now_datetime, today
 
-from reckon_loyalty.services.utils import require_role
+from reckon_loyalty.services.utils import get_settings, require_role
 
 MEMBER_FIELDS = (
     "m.name, m.member_name, m.mobile_no, m.email, m.tier, m.points_balance, m.lifetime_spend, "
@@ -25,8 +25,8 @@ def _where(segment):
         conditions.append(sql)
         values.update(params)
 
-    if segment.company:
-        add("m.company = %(company)s", company=segment.company)
+    # Never span companies: a segment without a company falls back to the programme company.
+    add("m.company = %(company)s", company=segment.company or get_settings().company)
     tiers = [tier.strip() for tier in (segment.tiers or "").split(",") if tier.strip()]
     if tiers:
         add("m.tier in %(tiers)s", tiers=tiers)

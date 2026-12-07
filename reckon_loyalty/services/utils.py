@@ -24,6 +24,30 @@ def require_enabled():
     return settings
 
 
+def scoped_company():
+    """The company this site's loyalty programme belongs to, checked against the caller.
+
+    Every report, profile and dashboard query filters by this company. A user whose Company
+    user permissions exclude it is refused, so one tenant's admin never reads another's data.
+    """
+    from reckon_loyalty.services.insights import company_allowed
+
+    company = require_enabled().company
+    if frappe.session.user != "Administrator":
+        from frappe.permissions import get_user_permissions
+
+        if not company_allowed(company, get_user_permissions().get("Company")):
+            frappe.throw(_("You do not have access to {0}.").format(company), frappe.PermissionError)
+    return company
+
+
+def check_member_access(member_doc):
+    """Refuse a Loyalty Member that belongs to another company than the scoped one."""
+    if member_doc.company != scoped_company():
+        frappe.throw(_("You do not have access to this member."), frappe.PermissionError)
+    member_doc.check_permission("read")
+
+
 def require_role(roles=STAFF_ROLES):
     if frappe.session.user == "Administrator":
         return
