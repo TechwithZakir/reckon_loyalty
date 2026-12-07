@@ -97,7 +97,14 @@ SMS Settings and real, consented contacts are loaded.
 
 ## Insights, messaging and reports
 
-- **Customer 360.** Open a Loyalty Member and go to the Customer 360 tab: contact and consent,
+- **Customer vs Loyalty Member.** The ERPNext Customer is the accounting record (invoices, receivables,
+  group, territory) and exists for every buyer. A Loyalty Member is the loyalty layer on one Customer:
+  card and QR, points, tier, consent, home store and purchase statistics. Only enrolled customers have one.
+- **Customer 360 page** (`/app/loyalty-customer-360`). Search and filter members (tier, behaviour, store),
+  switch between card view and list view, and open a customer to see contact info, loyalty status,
+  customer value, interest by category, next best offers, purchases and communication history, with
+  Send SMS / Send Email (dry run aware) and links to the Member, Customer and digital card.
+- **Customer 360 tab.** Open a Loyalty Member and go to the Customer 360 tab: contact and consent,
   interest by category (High, Normal or Low against the whole member base), suggested
   discounts for low-interest categories, purchase history and every SMS or email sent.
   "SMS this offer" and "Email this offer" send the suggested text to that one member.

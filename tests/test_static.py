@@ -35,6 +35,16 @@ class StaticTests(unittest.TestCase):
         campaigns = (ROOT / "services" / "campaigns.py").read_text(encoding="utf-8")
         self.assertIn("check_member_access(doc)", campaigns)
 
+    def test_customer_360_page_and_endpoint(self):
+        page = ROOT / "retail_loyalty" / "page" / "loyalty_customer_360"
+        for suffix in ("js", "json"):
+            self.assertTrue((page / f"loyalty_customer_360.{suffix}").exists())
+        profile = (ROOT / "services" / "profile.py").read_text(encoding="utf-8")
+        body = profile[profile.index("def list_customers") :]
+        self.assertIn("scoped_company()", body)
+        self.assertIn("m.company = %(company)s", body)
+        self.assertIn("safe_sort", body)
+
     def test_campaign_delivery_goes_through_the_guard(self):
         source = (ROOT / "services" / "campaigns.py").read_text(encoding="utf-8")
         self.assertIn("delivery_mode(", source)

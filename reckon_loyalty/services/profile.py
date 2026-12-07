@@ -73,6 +73,17 @@ def get_customer_profile(member):
     history = member_service.purchase_history(doc, limit=50)
     logs = communications(doc)
     return {
+        "stats": {
+            "rfm_segment": doc.rfm_segment,
+            "avg_basket": flt(doc.avg_basket),
+            "total_orders": cint(doc.total_orders),
+            "lifetime_spend": flt(doc.lifetime_spend),
+            "first_purchase_date": doc.first_purchase_date,
+            "last_purchase_date": doc.last_purchase_date,
+            "days_since_last_purchase": cint(doc.days_since_last_purchase),
+            "city": doc.city,
+            "enrollment_channel": doc.enrollment_channel,
+        },
         "info": member_service.member_profile(doc),
         "consent": {"sms": cint(doc.sms_opt_in), "email": cint(doc.email_opt_in)},
         "purchases": history,
@@ -120,3 +131,40 @@ def get_interest_overview(period="last_1_year", from_date=None, to_date=None):
         "categories": overall,
         "suggestions": insights.overall_promotions(overall, base),
     }
+
+
+@frappe.whitelist()
+def list_customers(search=None, tier=None, rfm_segment=None, store=None, status=None, sort="recent", start=0, page_length=24):
+    """Members for the Customer 360 card and list views, limited to the caller's company."""
+    require_role(STAFF)
+    company = scoped_company()
+    rules, params = ["m.company = %(company)s"], {"company": company}
+    if search and search.strip():
+        rules.append(
+            "(m.member_name like %(q)s or m.mobile_no like %(q)s or m.email like %(q)s or m.card_number like %(q)s)"
+        )
+        params["q"] = insights.like_term(search)
+    for column, key, value in (
+        ("m.tier", "tier", tier),
+        ("m.rfm_segment", "rfm", rfm_segment),
+        ("m.home_store", "store", store),
+        ("m.status", "status", status),
+    ):
+        if value:
+            rules.append(f"{column} = %({key})s")
+            params[key] = value
+    where = " and ".join(rules)
+    total = frappe.db.sql(f"select count(*) from `tabLoyalty Member` m where {where}", params)[0][0]
+    params["start"], params["limit"] = max(0, cint(start)), min(100, max(1, cint(page_length)))
+    rows = frappe.db.sql(
+        f"""select m.name, m.member_name, m.mobile_no, m.email, m.status, m.tier, m.rfm_segment, m.home_store,
+                m.points_balance, m.lifetime_spend, m.total_orders, m.avg_basket, m.last_purchase_date,
+                m.card_number, m.customer, m.sms_opt_in, m.email_opt_in
+            from `tabLoyalty Member` m where {where}
+            order by {insights.safe_sort(sort)} limit %(start)s, %(limit)s""",
+        params,
+        as_dict=True,
+    )
+    for row in rows:
+        row["initials"] = insights.initials(row.member_name)
+    return {"total": cint(total), "rows": rows}

@@ -28,6 +28,18 @@
   },
   {
    "type": "Link",
+   "label": "Customer 360",
+   "link_type": "Page",
+   "link_to": "loyalty-customer-360",
+   "icon": "contact-round",
+   "hidden": 0,
+   "child": 1,
+   "indent": 0,
+   "collapsible": 1,
+   "show_arrow": 0
+  },
+  {
+   "type": "Link",
    "label": "Members",
    "link_type": "DocType",
    "link_to": "Loyalty Member",

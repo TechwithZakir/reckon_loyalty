@@ -70,3 +70,16 @@
 .rl-receipt { border: 1px dashed var(--border-color); border-radius: 10px; padding: 12px 14px; background: var(--subtle-fg, #fafafa); }
 .rl-receipt .rl-big { font-size: 22px; font-weight: 600; color: var(--green-600, #15803d); }
 @media (max-width: 991px) { .rl-pos { grid-template-columns: 1fr; } }
+
+/* Customer 360 */
+.rl-c360-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.rl-c360-card { display: flex; gap: 12px; padding: 14px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--card-bg); cursor: pointer; }
+.rl-c360-card:hover { box-shadow: var(--shadow-md); }
+.rl-c360-avatar { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--bg-blue, #dbeafe); color: var(--text-on-blue, #1d4ed8); display: flex; align-items: center; justify-content: center; font-weight: 600; }
+.rl-c360-avatar.big { width: 72px; height: 72px; font-size: 24px; }
+.rl-c360-name { font-weight: 600; font-size: var(--text-lg); }
+.rl-c360-stats { display: flex; gap: 12px; margin: 6px 0 2px; font-size: var(--text-sm); }
+.rl-c360-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin-bottom: 16px; padding: 16px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--card-bg); }
+.rl-c360-head .rl-c360-main { flex: 1 1 320px; }
+.rl-c360-tiles { display: grid; grid-template-columns: repeat(2, minmax(150px, 1fr)); gap: 8px; flex: 1 1 340px; }
+.rl-c360-tip { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border-color); }

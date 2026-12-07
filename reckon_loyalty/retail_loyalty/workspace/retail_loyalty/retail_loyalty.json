@@ -1,7 +1,7 @@
 {
  "app": "reckon_loyalty",
  "charts": [],
- "content": "[{\"id\": \"rl_h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Retail Loyalty</b></span>\", \"col\": 12}}, {\"id\": \"rl_s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer Analytics and Management Dashboard\", \"col\": 12}}, {\"id\": \"rl_s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"QR Code-based Customer Identification\", \"col\": 12}}, {\"id\": \"rl_s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer Profile & Purchase History\", \"col\": 12}}, {\"id\": \"rl_s6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer Registration & Digital Membership Card\", \"col\": 12}}, {\"id\": \"rl_s7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Mobile Application / Digital Customer Card Integration\", \"col\": 12}}, {\"id\": \"rl_s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Segments\", \"col\": 2}}, {\"id\": \"rl_s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Campaigns\", \"col\": 2}}, {\"id\": \"rl_s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rewards\", \"col\": 2}}, {\"id\": \"rl_sp\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"rl_c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Membership\", \"col\": 4}}, {\"id\": \"rl_c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Points and Rewards\", \"col\": 4}}, {\"id\": \"rl_c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Marketing\", \"col\": 4}}, {\"id\": \"rl_c3\", \"type\": \"card\", \"data\": {\"card_name\": \"POS Integration\", \"col\": 4}}, {\"id\": \"rl_c4\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "content": "[{\"id\": \"rl_h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Retail Loyalty</b></span>\", \"col\": 12}}, {\"id\": \"rl_s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer Analytics and Management Dashboard\", \"col\": 12}}, {\"id\": \"rl_s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"QR Code-based Customer Identification\", \"col\": 12}}, {\"id\": \"rl_s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer 360 (Cards & List)\", \"col\": 12}}, {\"id\": \"rl_s6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer Registration & Digital Membership Card\", \"col\": 12}}, {\"id\": \"rl_s7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Mobile Application / Digital Customer Card Integration\", \"col\": 12}}, {\"id\": \"rl_s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Segments\", \"col\": 2}}, {\"id\": \"rl_s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Campaigns\", \"col\": 2}}, {\"id\": \"rl_s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rewards\", \"col\": 2}}, {\"id\": \"rl_sp\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"rl_c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Membership\", \"col\": 4}}, {\"id\": \"rl_c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Points and Rewards\", \"col\": 4}}, {\"id\": \"rl_c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Marketing\", \"col\": 4}}, {\"id\": \"rl_c3\", \"type\": \"card\", \"data\": {\"card_name\": \"POS Integration\", \"col\": 4}}, {\"id\": \"rl_c4\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
  "creation": "2026-11-12 10:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -34,10 +34,10 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Customer Profile & Purchase History",
+   "label": "Customer 360 (Cards & List)",
    "link_count": 0,
-   "link_to": "Loyalty Member",
-   "link_type": "DocType",
+   "link_to": "loyalty-customer-360",
+   "link_type": "Page",
    "onboard": 0,
    "type": "Link"
   },
@@ -270,11 +270,10 @@
    "color": "Green"
   },
   {
-   "label": "Customer Profile & Purchase History",
-   "link_to": "Loyalty Member",
-   "type": "DocType",
-   "color": "Grey",
-   "doc_view": "List"
+   "label": "Customer 360 (Cards & List)",
+   "link_to": "loyalty-customer-360",
+   "type": "Page",
+   "color": "Grey"
   },
   {
    "label": "Customer Registration & Digital Membership Card",

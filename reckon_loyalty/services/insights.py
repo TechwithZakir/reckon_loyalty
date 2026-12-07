@@ -189,3 +189,30 @@ def company_allowed(company, user_permissions):
 
 def in_range(value, start, end):
     return isinstance(value, date) and start <= value <= end
+
+
+SORTS = {
+    "recent": "m.last_purchase_date desc",
+    "spend": "m.lifetime_spend desc",
+    "points": "m.points_balance desc",
+    "name": "m.member_name asc",
+    "newest": "m.enrollment_date desc",
+}
+
+
+def safe_sort(key):
+    """Order-by clause for a customer list. Unknown keys fall back to the default."""
+    return SORTS.get(key) or SORTS["recent"]
+
+
+def like_term(text):
+    """Escape LIKE wildcards so a search for 50% or a_b matches literally."""
+    escaped = (text or "").strip()
+    for char in ("\\", "%", "_"):
+        escaped = escaped.replace(char, "\\" + char)
+    return f"%{escaped}%"
+
+
+def initials(name):
+    parts = [part for part in (name or "").split() if part]
+    return "".join(part[0] for part in parts[:2]).upper() or "?"

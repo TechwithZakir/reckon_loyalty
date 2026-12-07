@@ -94,3 +94,16 @@ class TenantTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ListHelperTests(unittest.TestCase):
+    def test_sort_whitelist(self):
+        self.assertEqual(i.safe_sort("spend"), "m.lifetime_spend desc")
+        self.assertEqual(i.safe_sort("1; drop table x"), i.SORTS["recent"])
+
+    def test_like_term_escapes_wildcards(self):
+        self.assertEqual(i.like_term("50%_a"), "%50\%\_a%")
+
+    def test_initials(self):
+        self.assertEqual(i.initials("Emma Carter Jones"), "EC")
+        self.assertEqual(i.initials(""), "?")
